@@ -22,7 +22,7 @@ stuGamDiff=std-game
 print(int(stuGamDiff.argmax())+1,stuGamDiff.max())
 print(int(stuGamDiff.argmin())+1,stuGamDiff.min())
 
-maxPerDay=df.idxmax(axis=1)
+maxPerDay=df.idxmax(axis=1).to_numpy()
 print(maxPerDay)
 
 names=["Chat","Video","Study","Games"]
@@ -37,4 +37,10 @@ for i in range(len(cht)):
             act=names[j]
     winners.append(act)
 print(winners)
+
+tot=cht+vid+std+game
+chtshrs=(cht/tot)*100
+vidshrs=(vid/tot)*100
+stdshrs=(std/tot)*100
+gameshrs=(game/tot)*100
 
