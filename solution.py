@@ -25,3 +25,16 @@ print(int(stuGamDiff.argmin())+1,stuGamDiff.min())
 maxPerDay=df.idxmax(axis=1)
 print(maxPerDay)
 
+names=["Chat","Video","Study","Games"]
+winners=[]
+for i in range(len(cht)):
+    temp=[cht[i],vid[i],std[i],game[i]]
+    act=names[0]
+    maxi=temp[0]
+    for j in range(4):
+        if temp[j]>maxi:
+            maxi=temp[j]
+            act=names[j]
+    winners.append(act)
+print(winners)
+
