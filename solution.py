@@ -23,9 +23,8 @@ print(int(stuGamDiff.argmax())+1,stuGamDiff.max())
 print(int(stuGamDiff.argmin())+1,stuGamDiff.min())
 
 maxPerDay=df.idxmax(axis=1).to_numpy()
-print(maxPerDay)
 
-names=["Chat","Video","Study","Games"]
+names=np.array(["Chat","Video","Study","Games"])
 winners=[]
 for i in range(len(cht)):
     temp=[cht[i],vid[i],std[i],game[i]]
@@ -36,11 +35,30 @@ for i in range(len(cht)):
             maxi=temp[j]
             act=names[j]
     winners.append(act)
-print(winners)
 
 tot=cht+vid+std+game
 chtshrs=(cht/tot)*100
 vidshrs=(vid/tot)*100
 stdshrs=(std/tot)*100
 gameshrs=(game/tot)*100
+
+data=df[["Chat","Video","Study","Games"]].to_numpy()
+sum_per_app=data.sum(axis=0)
+sum_per_day=data.sum(axis=1)
+mean_per_app=data.mean(axis=0)
+mean_per_day=data.mean(axis=1)
+max_per_app=data.max(axis=0)
+max_per_day=data.max(axis=1)
+min_per_app=data.min(axis=0)
+min_per_day=data.min(axis=1)
+
+winAppPerDay=names[data.argmax(axis=1)]
+uniArr,count=np.unique(winAppPerDay,return_counts=True)
+winDays=dict(zip(uniArr,count))
+
+weDays=data
+print(sum_per_day)
+eachDayPercent=data/sum_per_day[:,None]*100
+print(sum_per_day[:,None])
+
 
