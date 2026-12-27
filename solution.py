@@ -1,8 +1,12 @@
 import csv
 import pandas as pd
 import numpy as np
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
 
 df=pd.read_csv("day02_usage.csv")
+days=df["Day"].to_numpy()
 cht=df["Chat"].to_numpy()
 vid=df["Video"].to_numpy()
 std=df["Study"].to_numpy()
@@ -56,9 +60,26 @@ winAppPerDay=names[data.argmax(axis=1)]
 uniArr,count=np.unique(winAppPerDay,return_counts=True)
 winDays=dict(zip(uniArr,count))
 
-weDays=data
-print(sum_per_day)
+
 eachDayPercent=data/sum_per_day[:,None]*100
-print(sum_per_day[:,None])
+dataByColMax=data/data.max(axis=0)
 
+weekend=(df["Day"]%7==6) | (df["Day"]%7==0)
+weDays=df[weekend][names].to_numpy().mean(axis=0)
+weDays=df[~weekend][names].to_numpy().mean(axis=0)
+print(weDays)
 
+busyDay,busyDayMin=sum_per_day.argmax()+1,sum_per_day[sum_per_day.argmax()]
+print(data[:,2])
+
+fig,(ax1,ax2)=plt.subplots(2,1,figsize=(27,10))
+for i in range(len(names)):
+    ax1.plot(days,data[:,i],label=names[i],marker="o")
+ax1.legend(ncol=len(names),frameon=False)
+ax1.set_title("30-Day Apps Data per Day")
+ax1.set_xlabel("Days")
+ax1.set_ylabel("Minutes")
+ax1.annotate(f'Busiest Day:{busyDayMin} Minutes',xy=(busyDay,data[busyDay-1].max()),xytext=(busyDay+2,data[busyDay].max()+2),arrowprops=dict(arrowstyle="->"))
+print(data[busyDay])
+print(data[busyDay].max())
+fig.savefig("charts/img1.png",dpi=100)
